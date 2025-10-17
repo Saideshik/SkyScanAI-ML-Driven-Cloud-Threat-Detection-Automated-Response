@@ -1,0 +1,5 @@
+index=skyscanai source=detector
+| timechart avg(anomaly) by eventName
+
+index=skyscanai source=responder type=alert
+| stats count by eventName awsRegion

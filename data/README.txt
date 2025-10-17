@@ -1,0 +1,1 @@
+Place CloudTrail/GuardDuty sample logs here (jsonl or jsonl.gz).

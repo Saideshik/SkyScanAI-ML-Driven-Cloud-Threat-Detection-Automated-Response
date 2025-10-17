@@ -1,0 +1,28 @@
+{
+  "CollectorPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      { "Effect": "Allow", "Action": ["events:PutEvents"], "Resource": "*" },
+      { "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::<CLOUDTRAIL_BUCKET>/*" }
+    ]
+  },
+  "DetectorPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      { "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::<MODEL_BUCKET>/*" },
+      { "Effect": "Allow", "Action": ["events:PutEvents"], "Resource": "*" },
+      { "Effect": "Allow", "Action": ["dynamodb:PutItem"], "Resource": "arn:aws:dynamodb:*:*:table/SkyScanAIIncidents" },
+      { "Effect": "Allow", "Action": ["logs:CreateLogGroup","logs:CreateLogStream","logs:PutLogEvents"], "Resource": "*" }
+    ]
+  },
+  "ResponderPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      { "Effect": "Allow", "Action": ["sns:Publish"], "Resource": "*" },
+      { "Effect": "Allow", "Action": ["ec2:ModifyInstanceAttribute","ec2:DescribeInstances","ec2:AuthorizeSecurityGroupIngress","ec2:RevokeSecurityGroupIngress"], "Resource": "*" },
+      { "Effect": "Allow", "Action": ["iam:UpdateAccessKey","iam:ListAccessKeys"], "Resource": "*" },
+      { "Effect": "Allow", "Action": ["dynamodb:PutItem"], "Resource": "arn:aws:dynamodb:*:*:table/SkyScanAIIncidents" },
+      { "Effect": "Allow", "Action": ["logs:CreateLogGroup","logs:CreateLogStream","logs:PutLogEvents"], "Resource": "*" }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "Name": "skyscanai-events",
+      "EventPattern": { "source": ["skyscanai.event"] },
+      "State": "ENABLED",
+      "Targets": [ { "Arn": "<DETECTOR_LAMBDA_ARN>", "Id": "DetectorTarget" } ]
+    },
+    {
+      "Name": "skyscanai-alerts",
+      "EventPattern": { "source": ["skyscanai.alert"] },
+      "State": "ENABLED",
+      "Targets": [ { "Arn": "<RESPONDER_LAMBDA_ARN>", "Id": "ResponderTarget" } ]
+    }
+  ]
+}
